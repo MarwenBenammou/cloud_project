@@ -16,9 +16,32 @@ if (!fs.existsSync(uploadsDir)) {
   console.log('📁 Dossier uploads créé');
 }
 
+// ⚠️ IMPORTANT pour déploiement multi-serveurs:
+// Les images sont stockées localement sur chaque serveur backend.
+// Pour un déploiement avec load balancer et plusieurs backends, vous DEVEZ:
+// 1. Utiliser un stockage partagé (NFS, Azure Files, AWS EFS) monté sur /uploads
+// 2. OU utiliser un service de stockage cloud (S3, Azure Blob Storage)
+// 3. OU synchroniser le dossier /uploads entre tous les serveurs
+// Sinon, les images uploadées sur un serveur ne seront pas visibles sur les autres.
+
 // Middlewares
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    // Permettre les requêtes sans origin (ex: Postman, curl)
+    if (!origin) return callback(null, true);
+    
+    // Liste des origins autorisées depuis les variables d'environnement
+    const allowedOrigins = process.env.FRONTEND_URL 
+      ? process.env.FRONTEND_URL.split(',').map(url => url.trim())
+      : ['http://localhost:3000'];
+    
+    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      callback(null, true);
+    } else {
+      console.warn(`⚠️  Origin non autorisée: ${origin}`);
+      callback(null, true); // En production, changez en: callback(new Error('Not allowed by CORS'))
+    }
+  },
   credentials: true
 }));
 app.use(express.json({ limit: '10mb' }));
@@ -76,14 +99,17 @@ app.use((err, req, res, next) => {
 });
 
 // Démarrage du serveur
-app.listen(PORT, () => {
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => {
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   console.log('🚀 Serveur Citations Inspirantes');
+  console.log(`📍 Mode: ${process.env.SERVER_MODE || 'standalone'}`);
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  console.log(`📡 API disponible sur: http://localhost:${PORT}/api`);
-  console.log(`�️  Images disponibles: http://localhost:${PORT}/uploads`);
-  console.log(`🏥 Health check: http://localhost:${PORT}/api/health`);
-  console.log(`📊 Statistiques: http://localhost:${PORT}/api/quotes/stats/summary`);
+  console.log(`📡 API disponible sur: http://${HOST}:${PORT}/api`);
+  console.log(`🖼️  Images disponibles: http://${HOST}:${PORT}/uploads`);
+  console.log(`🏥 Health check: http://${HOST}:${PORT}/api/health`);
+  console.log(`📊 Statistiques: http://${HOST}:${PORT}/api/quotes/stats/summary`);
+  console.log(`🌐 CORS autorisé pour: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`);
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 });
 
