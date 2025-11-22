@@ -1,0 +1,185 @@
+.quote-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+  width: 100%;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+.quote-image-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.quote-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.quote-card:hover .quote-image {
+  transform: scale(1.05);
+}
+
+.quote-category {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #667eea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.quote-content {
+  padding: 2rem;
+}
+
+.quote-text {
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.quote-author {
+  text-align: right;
+  font-size: 1.1rem;
+  color: #667eea;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.quote-actions {
+  padding: 0 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-new-quote {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-new-quote:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-new-quote:active {
+  transform: translateY(0);
+}
+
+.share-section {
+  padding: 1.5rem 2rem 2rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.share-section h3 {
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.share-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .quote-card {
+    margin: 0 1rem;
+  }
+
+  .quote-image-container {
+    height: 250px;
+  }
+
+  .quote-content {
+    padding: 1.5rem;
+  }
+
+  .quote-text {
+    font-size: 1.3rem;
+  }
+
+  .quote-author {
+    font-size: 1rem;
+  }
+
+  .quote-actions {
+    padding: 0 1.5rem 1rem;
+  }
+
+  .share-section {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-image-container {
+    height: 200px;
+  }
+
+  .quote-content {
+    padding: 1rem;
+  }
+
+  .quote-text {
+    font-size: 1.1rem;
+  }
+
+  .quote-author {
+    font-size: 0.9rem;
+  }
+
+  .btn-new-quote {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .quote-category {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .share-buttons {
+    gap: 8px;
+  }
+}

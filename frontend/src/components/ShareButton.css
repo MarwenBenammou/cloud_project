@@ -1,0 +1,52 @@
+.share-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: white;
+  border: 2px solid var(--button-color);
+  color: var(--button-color);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.share-button:hover {
+  background: var(--button-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.share-button:active {
+  transform: translateY(0);
+}
+
+.share-icon {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.share-label {
+  font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .share-button {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .share-icon {
+    font-size: 1rem;
+  }
+
+  .share-label {
+    display: none;
+  }
+}
